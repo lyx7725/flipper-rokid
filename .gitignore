@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------
+# 白名单式忽略：默认忽略一切，只放行下面列出的目录和文件。
+# 这样新增的截图、日志、本地配置不会误入版本库。
+# ---------------------------------------------------------------
+/*
+!/phone/
+!/glass/
+!/tools/
+!/docs/
+!/icon/
+!/README.md
+!/LICENSE
+!/NOTICE
+!/.gitignore
+
+# ---------------- 工程内部也要挡掉的东西 ----------------
+**/build/
+**/.gradle/
+**/.idea/
+**/.cxx/
+**/captures/
+**/verify/
+**/logs/
+**/screenshots/
+**/*.apk
+**/*.aab
+**/*.keystore
+**/*.jks
+**/local.properties
+**/*.log
+**/trace.txt
+**/metrics.txt
+**/session.log
+**/*.hprof
+**/*.png
+**/*.jpg
+**/*.webp
+
+# 本机私有配置（真实设备号 / MAC / 代理等）
+phone/tools/patch_*.py
+glass/tools/unzip_backslash.py

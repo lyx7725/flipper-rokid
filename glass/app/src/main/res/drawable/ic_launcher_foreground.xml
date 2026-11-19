@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 屏幕:52x26dp,圆角 5dp,整体略偏上 -->
+    <path
+        android:fillColor="#FF8C29"
+        android:pathData="M33,35 h42 a5,5 0 0 1 5,5 v16 a5,5 0 0 1 -5,5 h-42 a5,5 0 0 1 -5,-5 v-16 a5,5 0 0 1 5,-5 z" />
+    <!-- 屏内像素条:4dp 方格,三行长度 5/3/4 格,左对齐,内边距 5dp -->
+    <path
+        android:fillColor="#1A0F00"
+        android:pathData="M33,40 h20 v4 h-20 z M33,48 h12 v4 h-12 z M33,56 h16 v4 h-16 z" />
+    <!-- 屏幕下方:4 个 4dp 方块组成的小十字键(偏左) -->
+    <path
+        android:fillColor="#FF8C29"
+        android:pathData="M42,68 h4 v4 h-4 z M42,76 h4 v4 h-4 z M38,72 h4 v4 h-4 z M46,72 h4 v4 h-4 z" />
+    <!-- 右侧:直径 8dp 的圆点 -->
+    <path
+        android:fillColor="#FF8C29"
+        android:pathData="M66,70 a4,4 0 1 0 0,8 a4,4 0 1 0 0,-8 z" />
+</vector>

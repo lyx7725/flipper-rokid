@@ -1,0 +1,42 @@
+# NOTICE
+
+本仓库（Flipper Rokid）是非官方项目。以下列出实现过程中参考过的第三方项目、
+协议事实的来源，以及商标声明。
+
+## 1. 参考的项目
+
+| 项目 | 许可证 | 参考内容 |
+|---|---|---|
+| Flipper-Android-App v1.8.1（Flipper Devices） | MIT License | BLE 串口服务的 UUID 与特征属性、设备扫描的过滤条件、屏幕流帧的解码方式（`ScreenStreamFrameDecoder`）、按键时序（`FlipperButtonRepository.pressOnButton`）、按键震动反馈的做法 |
+| Momentum-Firmware（Flipper Zero 固件） | GNU GPL v3 | `flipper.proto` / `gui.proto` 里的消息字段号与枚举取值（屏幕帧、输入事件），以及屏幕帧的像素位序等协议事实 |
+| CxrlSample（Rokid CXR-L SDK 示例工程） | 未附 LICENSE 文件 | CXR-L 的调用顺序与参数：环境检查、`requestAuthorization`、`SessionConfig`、`sendCustomCmd` |
+| GlassesBareDevSample | 未附 LICENSE 文件 | 眼镜端工程的初始骨架与 CXR-S 的订阅方式 |
+
+说明：
+
+- 上表中的 **Flipper-Android-App** 是 MIT 许可，与本项目的 GPL-3.0 兼容；
+  本项目没有直接复制其源码文件，而是按其公开实现重写了 BLE 连接、帧解码与按键时序逻辑。
+- **Momentum-Firmware** 采用 GPL-3.0。本项目的 protobuf 字段定义参考了其中的
+  `.proto` 文件，因此整个项目按 GPL-3.0 发布（见 `LICENSE`）。
+- **Rokid CXR SDK**（`com.rokid.cxr:client-l`、`com.rokid.cxr:cxr-service-bridge`）
+  通过 Rokid 的 Maven 仓库获取，**不随本仓库分发**；使用它需要遵守 Rokid 自己的许可条款。
+- 上述示例工程（CxrlSample / GlassesBareDevSample）未附带许可证文件，
+  本项目只参考其公开的 API 用法，未复制其源代码。
+
+## 2. 协议事实的来源
+
+- **Flipper RPC 协议**：帧格式（`varint32(长度) + protobuf(Main)`）、命令字段号、
+  输入事件的按键与类型枚举，来自 Flipper 官方公开的 `.proto` 定义与固件实现描述。
+- **Flipper BLE 串口**：服务 UUID、RX/TX/流控特征、CCCD 通知方式属于公开的协议事实。
+- **Rokid CXR**：会话类型、`sendCustomCmd` / `subscribe` 的接口签名来自 Rokid 发布的 SDK
+  与其公开示例；本仓库只包含调用代码，不包含 SDK 二进制。
+
+## 3. 商标声明
+
+**Flipper Rokid 是非官方项目，与 Flipper Devices Inc. 和 Rokid（杭州灵伴科技 / Rokid Inc.）
+均无任何隶属、合作或背书关系。**
+
+- "Flipper"、"Flipper Zero" 是 Flipper Devices 的商标或产品名称。
+- "Rokid"、"Rokid Glasses" 是 Rokid 的商标或产品名称。
+
+本项目仅出于互操作性目的而提及这些名称，不代表任何一方的立场或授权。
