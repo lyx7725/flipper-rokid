@@ -2297,7 +2297,7 @@ private fun connectSaved() = startConnect("自动重连")
      * 按键时序,照官方 FlipperButtonRepository.pressOnButton:
      *   PRESS -> type -> RELEASE(等回应)
      * 官方 UI 的点击传 SHORT,长按传 LONG,没有 REPEAT。
-     * 我们按用户要求补 REPEAT,间隔沿用固件的长按重复周期(150ms)。
+     * 长按重复用固件的重复周期（150ms）。
      */
     /** 兜底:没有经过 onPressDown/onPressUp 的调用方 */
     private fun sendTapKey(key: Int) {
